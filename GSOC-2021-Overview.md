@@ -9,7 +9,9 @@ MapAction’s mission is to provide people dealing with humanitarian emergencies
 At the moment MapAction’s data pipeline framework can deal with two types of data: country boundaries from HDX and roads from OSM. This project aims to extend this pipeline to other types of data. Achieving this will increase the quality of the automatically generated maps. As a result, MapAction will be able to provide people responding to crises with significantly more vital information immediately after an emergency.
 
 # Summary of the results
-TBA
+
+I added nine valuable datasets to the pipeline that will allow MapAction volunteers to easily understand the locations of rivers, airports, railways, etc. Futhermore, I identified some crucial and fundamental problems in the pipeline architecture, proposed a new design and implemented it, reshaping the pipeline entirely. Besides, I optimized many local faults in the pipeline code and generalized a lot of the code. Now addings new osm datasets, for instance, requires writing ~ 20 new strings to configs instead of writing ~20 new strings to configs AND 150 strings of code. Therefore, not only I extended the pipeline to cover more countires, but also reorganized it completely in a way that will make it significantly easier for new contributors to expand and develop it.  
+
 # Detailed track of work
 
 ## Stage 1: Adding 5 new osm datasets
@@ -73,8 +75,8 @@ I realized that changing the overall architecture is more than possible, and bes
 
 Pull request [#43](https://github.com/mapaction/pipeline_mvp/pull/43) accumulates all the changes of this stage. To download the diagram of the new architecture, proceed to [/master/docs/pipeline_architecture_v0_3.jpg](https://raw.githubusercontent.com/mapaction/pipeline_mvp/master/docs/pipeline_architecture_v0_3.jpg).
 
-### Stage 4: Implementing New Architecture
-# Objective
+## Stage 4: Implementing New Architecture
+### Objective
 Completely reorganize the whole pipeline to satisfy the requirements defined on the previous step. 
 
 ### Achieved
