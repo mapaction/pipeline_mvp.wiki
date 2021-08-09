@@ -2,15 +2,55 @@
 
 This page contains a summary of the changes brought through the Google Summer of Code 2021 program. Here the focus is on the technical details. To get a holistic understanding of the project as a whole, it might be worth checking the blog posts I wrote about my GSOC project at MapAction.
 
+# Table of Contents
+
+- [Introduction](#introduction)
+- [Table of Content](#table-of-content)
+- [Project Description](#project-description)
+- [Summary of the results](#summary-of-the-results)
+- [Detailed track of work](#detailed-track-of-work)
+  * [Stage 1: Adding 5 new osm datasets](#stage-1--adding-5-new-osm-datasets)
+    + [Objective](#objective)
+    + [Achieved](#achieved)
+    + [Insights](#insights)
+    + [Code availability:](#code-availability-)
+  * [Stage 2: Local Refactoring](#stage-2--local-refactoring)
+    + [Objective](#objective-1)
+    + [Achieved](#achieved-1)
+    + [Insights](#insights-1)
+    + [Code availability:](#code-availability--1)
+  * [Stage 3: Designing New Architercture](#stage-3--designing-new-architercture)
+    + [Objective](#objective-2)
+    + [Achieved](#achieved-2)
+    + [Insights](#insights-2)
+    + [Proposed architecture availability:](#proposed-architecture-availability-)
+  * [Stage 4: Implementing New Architecture](#stage-4--implementing-new-architecture)
+    + [Objective](#objective-3)
+    + [Achieved](#achieved-3)
+    + [Insights](#insights-3)
+    + [Code availability:](#code-availability--2)
+  * [Stage 5: Adding unit tests](#stage-5--adding-unit-tests)
+    + [Objective:](#objective-)
+    + [Achieved:](#achieved-)
+    + [Insights](#insights-4)
+    + [Code availability:](#code-availability--3)
+- [Future improvements and challenges](#future-improvements-and-challenges)
+  * [Adding new countries and new datasets.](#adding-new-countries-and-new-datasets)
+  * [Optimizing GCP services](#optimizing-gcp-services)
+  * [Refactoring, refactoring, refactoring.](#refactoring--refactoring--refactoring)
+  * [Polishing the pipeline](#polishing-the-pipeline)
+
+
+
 # Project Description
 
-MapAction’s mission is to provide people dealing with humanitarian emergencies with supportive maps as quickly as possible. Currently most of such maps are produced manually by experts. The problem is this process might take hours while each spent minute costs people’s lives. Thus, automatization of map producing is mandatory. That’s why MapChef was created. MapChef works with recipes to create maps. In the wild, however, data is not represented in MapChef’s desired format. It must be prepared. And since manual data acquisition and preprocessing is time-consuming, creating a pipeline for automatization of this work is highly desired. Recently, a series of data pipelines has been implemented.
+MapAction’s mission is to provide people dealing with humanitarian emergencies with supportive maps as quickly as possible. Currently most of such maps are produced manually by experts. The problem is this process might take hours, while each spent minute costs people’s lives. Thus, automatization of map producing is mandatory. That’s why MapChef was created. MapChef works with recipes to create maps. In the wild, however, data is not represented in MapChef’s desired format. It must be prepared. And since manual data acquisition and preprocessing is time-consuming, creating a pipeline for automatization of this work is highly desired. Recently, a series of data pipelines has been implemented.
 
-At the moment MapAction’s data pipeline framework can deal with two types of data: country boundaries from HDX and roads from OSM. This project aims to extend this pipeline to other types of data. Achieving this will increase the quality of the automatically generated maps. As a result, MapAction will be able to provide people responding to crises with significantly more vital information immediately after an emergency.
+At the moment, MapAction’s data pipeline framework can deal with two types of data: country boundaries from HDX and roads from OSM. This project aims to extend this pipeline to other types of data. Achieving this will increase the quality of the automatically generated maps. As a result, MapAction will be able to provide people responding to crises with significantly more vital information immediately after an emergency.
 
 # Summary of the results
 
-I added nine valuable datasets to the pipeline that will allow MapAction volunteers to easily understand the locations of rivers, airports, railways, etc. Futhermore, I identified some crucial and fundamental problems in the pipeline architecture, proposed a new design and implemented it, reshaping the pipeline entirely. Besides, I optimized many local faults in the pipeline code and generalized a lot of the code. Now addings new osm datasets, for instance, requires writing ~ 20 new strings to configs instead of writing ~20 new strings to configs AND 150 strings of code. Therefore, not only I extended the pipeline to cover more countires, but also reorganized it completely in a way that will make it significantly easier for new contributors to expand and develop it.  
+I added nine valuable datasets to the pipeline that will allow MapAction volunteers to easily understand the locations of rivers, airports, railways, etc. Futhermore, I identified some crucial and fundamental problems in the pipeline architecture, proposed a new design and implemented it, reshaping the pipeline entirely. Besides, I optimized many local faults in the pipeline code and generalized a lot of the code. Now adding new osm datasets, for instance, requires writing ~ 20 new strings to configs instead of writing ~20 new strings to configs AND 150 strings of code. Therefore, not only I extended the pipeline to cover more countires, but also reorganized it completely in a way that will make it significantly easier for new contributors to expand and develop it.  
 
 # Detailed track of work
 
@@ -36,7 +76,7 @@ Pull request [#42](https://github.com/mapaction/pipeline_mvp/pull/42) accumulate
 
 ## Stage 2: Local Refactoring
 ### Objective
-Get rid of the most harmful suboptimal pieces of code. 
+Get rid of the most harmful, suboptimal pieces of code. 
 
 ### Achieved
 
@@ -119,3 +159,28 @@ Testing showed that some of our backbone methods do not work in the way they sha
 ### Code availability:
 
 Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
+
+
+
+# Future improvements and challenges
+
+There are many elements of the pipeline that could be improved or developed further. Here we briefly mention the most important of them.
+
+## Adding new countries and new datasets.
+
+Right now, pipeline deals with 13 countries and 12 datasets. It is highly desirable to expand it further than that.
+
+## Optimizing GCP services
+
+At the moment, GCP services are not organized in the most optimal way.
+
+## Refactoring, refactoring, refactoring.
+
+While I fixed the most important problems that would slow down the whole project development otherwise, there are still some local things that might be improved. For instance, schema mapping parsing is still kind of hardcoded in the code.
+
+## Polishing the pipeline
+
+Despite the fact that the pipeline works well, some dags still fail. That is related to country-specific problems. In some places, certain configs are missing, etc. Such things must be fixed before utilizing the pipeline in the emergency context.
+
+
+
