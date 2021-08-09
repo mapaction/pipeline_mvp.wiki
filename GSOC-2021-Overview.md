@@ -1,6 +1,6 @@
 # Introduction
 
-This page contains a summary of the changes done through the Google Summer of Code 2021 program. Here the focus is on the technical details. To get a better understanding of the project as a whole, it might be worth checking the blog posts I wrote about my GSOC project at MapAction.
+This page contains a summary of the changes brought through the Google Summer of Code 2021 program. Here the focus is on the technical details. To get a holistic understanding of the project as a whole, it might be worth checking the blog posts I wrote about my GSOC project at MapAction.
 
 # Project Description
 
@@ -53,8 +53,67 @@ Also, at this stage, a few new datasets were added:
 
 ### Insights
 
-Refactoring helped formidably to organize the code in a much more generalizable and expandable way. The total amount of code was reduced by 27%. Now adding new osm dataset requires filling configs instead of filling configs AND writing 150 strings of unnecessary code. 
+Refactoring helped formidably to organize the code in a much more generalizable and expandable way. The total amount of code was reduced by 27%. Now adding new osm dataset requires filling configs instead of filling configs AND writing 150 strings of unnecessary code. This step also revealed the need of changing the overall structure of the pipeline. 
 
 ### Code availability:
 
 Pull request [#47](https://github.com/mapaction/pipeline_mvp/pull/47) accumulates all the changes of this stage. 
+
+## Stage 3: Designing New Architercture
+### Objective
+Come up with a new logical, understandable and easilty expandable architecture of the pipeline.
+
+### Achieved
+Created a proposal of new architecture
+
+### Insights
+I realized that changing the overall architecture is more than possible, and besides, it shall make the lives of future pipeline developers much easier. 
+
+### Proposed architecture availability:
+
+Pull request [#43](https://github.com/mapaction/pipeline_mvp/pull/43) accumulates all the changes of this stage. To download the diagram of the new architecture, proceed to [/master/docs/pipeline_architecture_v0_3.jpg](https://raw.githubusercontent.com/mapaction/pipeline_mvp/master/docs/pipeline_architecture_v0_3.jpg).
+
+### Stage 4: Implementing New Architecture
+# Objective
+Completely reorganize the whole pipeline to satisfy the requirements defined on the previous step. 
+
+### Achieved
+
+* Created new folder structure that includes airflow_logic, map_action_logic, auxiliary_modules, configs. 
+* Rewrote docker-compose and Dockerfile to make the new structure accessible to the airflow server. 
+* Refactored dags and operators and moved them, as well as the files associated with them, to airflow_logic. 
+* Moved files related to MapAction specific logic, such as transform and extract logic implementation, to map_action_logic. 
+* Edited flake8 scripts as well as github CI to cover new entities. 
+* Refactored requests api module and moved it to the auxiliary_modules folder.
+* Refactored requests storage access and moved it to the auxiliary_modules folder.
+* Refactored requests gcp access and moved it to the auxiliary_modules folder.
+* Refactored requests config access module and moved it to the auxiliary_modules folder.
+
+### Insights
+
+Now the pipeline is organized in a very logical and optimal way. Therefore, it is now easier for new contributors to understand the pipeline intrinsic details and to expand the existing code. 
+
+### Code availability:
+
+Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
+
+## Stage 5: Adding unit tests
+### Objective:
+
+Add unit tests to cover the most fundamental pipeline modules. 
+
+### Achieved:
+
+Tests details:
+* Implemented 9 tests for request API. No problems found. 
+* Implemented 21 tests for Fallback Dictionary class. An important error that leads to incorrect behavior of the config parser was revealed by one of the tests. 
+* Implemented a test for yaml api. No problems found. 
+* Implemented 87 tests for config parser. 10 of them fail, revealing various bugs that exist in config parser code. 
+
+### Insights
+
+Testing showed that some of our backbone methods do not work in the way they shall. That jeopardizes the performance of the whole pipeline. Since we know about these faults now, it shall be easy to fix them. 
+
+### Code availability:
+
+Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
