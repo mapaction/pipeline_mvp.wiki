@@ -50,34 +50,35 @@ At the moment, MapAction’s data pipeline framework can deal with two types of 
 
 # Summary of the results
 
-I added nine valuable datasets to the pipeline that will allow MapAction volunteers to easily understand the locations of rivers, airports, railways, etc. Futhermore, I identified some crucial and fundamental problems in the pipeline architecture, proposed a new design and implemented it, reshaping the pipeline entirely. Besides, I optimized many local faults in the pipeline code and generalized a lot of the code. Now adding new osm datasets, for instance, requires writing ~ 20 new strings to configs instead of writing ~20 new strings to configs AND 150 strings of code. Therefore, not only I extended the pipeline to cover more countires, but also reorganized it completely in a way that will make it significantly easier for new contributors to expand and develop it.  
+I added nine valuable datasets to the pipeline that will allow MapAction volunteers to easily understand the locations of rivers, airports, railways, etc. Furthermore, I identified some crucial and fundamental problems in the pipeline architecture, proposed a new design and implemented it, reshaping the pipeline entirely. Besides, I optimized many local faults in the pipeline code and generalized a lot of the code. Now adding new osm datasets, for instance, requires writing ~ 20 new strings to configs instead of writing ~20 new strings to configs AND 150 strings of code.  And finally, I added 114 unit tests to verify that the behavior of various pipeline components is correct. Some of the tests revealed errors in fundamental pipeline modules.
+Therefore, not only I extended the pipeline to cover more countries, but also reorganized it completely in a way that will make it significantly easier for new contributors to expand and develop it.
 
 # Detailed track of work
 
 ## Stage 1: Adding 5 new osm datasets
 ### Objective
-Start coding by adding 5 new osm datasets. 
+Start coding by adding 5 new osm datasets.
 
 ### Achieved
 
-Added new osm datasets: 
+Added new osm datasets:
 * rivers;
 * lakes;
-* airports; 
+* airports;
 * seaports;
 * places.
 
-### Insights 
+### Insights
 
-This stage revealed that the pipeline code was not optimal. The overall structure was relatively messy, and there were many local faults that could be improved. Thus, the need of refactoring became obvious. 
+This stage revealed that the pipeline code was not optimal. The overall structure was relatively messy, and there were many local faults that could be improved. Thus, the need for refactoring became obvious.
 
 ### Code availability
 
-Pull request [#42](https://github.com/mapaction/pipeline_mvp/pull/42) accumulates all the changes of this stage. They were, however, totally incorporated in [#47](https://github.com/mapaction/pipeline_mvp/pull/47). 
+Pull request [#42](https://github.com/mapaction/pipeline_mvp/pull/42) accumulates all the changes of this stage. They were, however, totally incorporated in [#47](https://github.com/mapaction/pipeline_mvp/pull/47).
 
 ## Stage 2: Local Refactoring
 ### Objective
-Get rid of the most harmful, suboptimal pieces of code. 
+Get rid of the most harmful, suboptimal pieces of code.
 
 ### Achieved
 
@@ -87,20 +88,20 @@ Get rid of the most harmful, suboptimal pieces of code.
 * Refactored transforms (combined most of the transforms into generic default_transform).
 * Refactored osm dags. Defined a united procedure to create osm dags (now there is only one file for osm dags).
 * Allowed dag creation by countries rather than only data types.
-* Fixed osm extract and made it robust. Previously, osm extracts often failed after reaching the quota of  osm overpass api requests. Now upon failing the extract tasks will be launched multiple times with an exponential delay. 
-* Rewrote osm_query to support more sophisticated queries. Previously, only simple OR queries were supported. Now it is possible to create AND queries as well. 
+* Fixed osm extract and made it robust. Previously, osm extracts often failed after reaching the quota of  osm overpass api requests. Now upon failing the extract tasks will be launched multiple times with an exponential delay.
+* Rewrote osm_query to support more sophisticated queries. Previously, only simple OR queries were supported. Now it is possible to create AND queries as well.
 
 Also, at this stage, a few new datasets were added:
 * osm seas;
-* admin2 and admin3 polygon boundaries. 
+* admin2 and admin3 polygon boundaries.
 
 ### Insights
 
-Refactoring helped formidably to organize the code in a much more generalizable and expandable way. The total amount of code was reduced by 27%. Now adding new osm dataset requires filling configs instead of filling configs AND writing 150 strings of unnecessary code. This step also revealed the need of changing the overall structure of the pipeline. 
+Refactoring helped to organize the code in a much more generalizable and expandable way. The total amount of code was reduced by 27%. Now adding a new osm dataset requires filling configs instead of filling configs AND writing 150 strings of unnecessary code. This step also revealed the need of changing the overall structure of the pipeline.
 
 ### Code availability
 
-Pull request [#47](https://github.com/mapaction/pipeline_mvp/pull/47) accumulates all the changes of this stage. 
+Pull request [#47](https://github.com/mapaction/pipeline_mvp/pull/47) accumulates all the changes of this stage.
 
 ## Stage 3: Designing New Architercture
 ### Objective
@@ -110,7 +111,7 @@ Come up with a new logical, understandable and easilty expandable architecture o
 Created a proposal of new architecture.
 
 ### Insights
-I realized that changing the overall architecture is more than possible, and besides, it shall make the lives of future pipeline developers much easier. 
+I realized that changing the overall architecture is more than possible, and besides, it shall make the lives of future pipeline developers much easier.
 
 ### Proposed architecture availability
 
@@ -118,15 +119,15 @@ Pull request [#43](https://github.com/mapaction/pipeline_mvp/pull/43) accumulate
 
 ## Stage 4: Implementing New Architecture
 ### Objective
-Completely reorganize the whole pipeline to satisfy the requirements defined on the previous step. 
+Completely reorganize the whole pipeline to satisfy the requirements defined on the previous step.
 
 ### Achieved
 
-* Created new folder structure that includes airflow_logic, map_action_logic, auxiliary_modules, configs. 
-* Rewrote docker-compose and Dockerfile to make the new structure accessible to the airflow server. 
-* Refactored dags and operators and moved them, as well as the files associated with them, to airflow_logic. 
-* Moved files related to MapAction specific logic, such as transform and extract logic implementation, to map_action_logic. 
-* Edited flake8 scripts as well as github CI to cover new entities. 
+* Created new folder structure that includes airflow_logic, map_action_logic, auxiliary_modules, configs.
+* Rewrote docker-compose and Dockerfile to make the new structure accessible to the airflow server.
+* Refactored dags and operators and moved them, as well as the files associated with them, to airflow_logic.
+* Moved files related to MapAction specific logic, such as transform and extract logic implementation, to map_action_logic.
+* Edited flake8 scripts as well as github CI to cover new entities.
 * Refactored requests api module and moved it to the auxiliary_modules folder.
 * Refactored requests storage access and moved it to the auxiliary_modules folder.
 * Refactored requests gcp access and moved it to the auxiliary_modules folder.
@@ -134,32 +135,32 @@ Completely reorganize the whole pipeline to satisfy the requirements defined on 
 
 ### Insights
 
-Now the pipeline is organized in a very logical and optimal way. Therefore, it is now easier for new contributors to understand the pipeline intrinsic details and to expand the existing code. 
+Now the pipeline is organized in a very logical and optimal way. Therefore, it is now easier for new contributors to understand the pipeline intrinsic details and to expand the existing code.
 
 ### Code availability
 
-Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
+Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage.
 
 ## Stage 5: Adding unit tests
 ### Objective:
 
-Add unit tests to cover the most fundamental pipeline modules. 
+Add unit tests to cover the most fundamental pipeline modules.
 
 ### Achieved
 
 Tests details:
-* Implemented 9 tests for request API. No problems found. 
-* Implemented 21 tests for Fallback Dictionary class. An important error that leads to incorrect behavior of the config parser was revealed by one of the tests. 
-* Implemented a test for yaml api. No problems found. 
-* Implemented 87 tests for config parser. 10 of them fail, revealing various bugs that exist in config parser code. 
+* Implemented 9 tests for request API. No problems found.
+* Implemented 21 tests for Fallback Dictionary class. An important error that leads to incorrect behavior of the config parser was revealed by one of the tests.
+* Implemented a test for yaml api. No problems found.
+* Implemented 87 tests for config parser. 10 of them fail, revealing various bugs that exist in config parser code.
 
 ### Insights
 
-Testing showed that some of our backbone methods do not work in the way they shall. That jeopardizes the performance of the whole pipeline. Since we know about these faults now, it shall be easy to fix them. 
+Testing showed that some of our backbone methods do not work in the way they shall. That jeopardizes the performance of the whole pipeline. Since we know about these faults now, it shall be easy to fix them.
 
 ### Code availability
 
-Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
+Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage.
 
 
 
@@ -182,6 +183,9 @@ While I fixed the most important problems that would slow down the whole project
 ## Polishing the pipeline
 
 Despite the fact that the pipeline works well, some dags still fail. That is related to country-specific problems. In some places, certain configs are missing, etc. Such things must be fixed before utilizing the pipeline in the emergency context.
+
+
+
 
 
 
