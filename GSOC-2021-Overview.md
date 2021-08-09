@@ -36,9 +36,8 @@ This page contains a summary of the changes brought through the Google Summer of
 - [Future improvements and challenges](#future-improvements-and-challenges)
   * [Adding new countries and new datasets.](#adding-new-countries-and-new-datasets)
   * [Optimizing GCP services](#optimizing-gcp-services)
-  * [Refactoring, refactoring, refactoring.](#refactoring--refactoring--refactoring)
+  * [Refactoring, refactoring, refactoring](#refactoring--refactoring--refactoring)
   * [Polishing the pipeline](#polishing-the-pipeline)
-
 
 
 
