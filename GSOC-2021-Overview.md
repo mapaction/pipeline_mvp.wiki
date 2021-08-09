@@ -61,11 +61,11 @@ Start coding by adding 5 new osm datasets.
 ### Achieved
 
 Added new osm datasets: 
-* rivers
-* lakes 
-* airports 
-* seaports
-* places
+* rivers;
+* lakes;
+* airports; 
+* seaports;
+* places.
 
 ### Insights 
 
@@ -82,16 +82,16 @@ Get rid of the most harmful, suboptimal pieces of code.
 ### Achieved
 
 * Separated output format validation schemas from the overpass request configs (they were both called schemas, which brought inconsistency to the code).
-* Optimized config_parser.py  by generalizing most of the function there(reduced 523 strings of code to 250)
+* Optimized config_parser.py  by generalizing most of the function there(reduced 523 strings of code to 250).
 * Refactored operators: combined all (except for adm0 and adm1) transform operators into generic DefaultTransformOperator and all admin transform operators into generic admin transform operator.
-* Refactored transforms (combined most of the transforms into generic default_transform)
+* Refactored transforms (combined most of the transforms into generic default_transform).
 * Refactored osm dags. Defined a united procedure to create osm dags (now there is only one file for osm dags).
 * Allowed dag creation by countries rather than only data types.
 * Fixed osm extract and made it robust. Previously, osm extracts often failed after reaching the quota of  osm overpass api requests. Now upon failing the extract tasks will be launched multiple times with an exponential delay. 
 * Rewrote osm_query to support more sophisticated queries. Previously, only simple OR queries were supported. Now it is possible to create AND queries as well. 
 
 Also, at this stage, a few new datasets were added:
-* osm seas 
+* osm seas;
 * admin2 and admin3 polygon boundaries. 
 
 ### Insights
@@ -107,7 +107,7 @@ Pull request [#47](https://github.com/mapaction/pipeline_mvp/pull/47) accumulate
 Come up with a new logical, understandable and easilty expandable architecture of the pipeline.
 
 ### Achieved
-Created a proposal of new architecture
+Created a proposal of new architecture.
 
 ### Insights
 I realized that changing the overall architecture is more than possible, and besides, it shall make the lives of future pipeline developers much easier. 
@@ -175,7 +175,7 @@ Right now, pipeline deals with 13 countries and 12 datasets. It is highly desira
 
 At the moment, GCP services are not organized in the most optimal way.
 
-## Refactoring, refactoring, refactoring.
+## Refactoring, refactoring, refactoring
 
 While I fixed the most important problems that would slow down the whole project development otherwise, there are still some local things that might be improved. For instance, schema mapping parsing is still kind of hardcoded in the code.
 
