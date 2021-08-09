@@ -18,7 +18,7 @@ This page contains a summary of the changes brought through the Google Summer of
     + [Achieved](#achieved-1)
     + [Insights](#insights-1)
     + [Code availability](#code-availability-1)
-  * [Stage 3: Designing New Architercture](#stage-3--designing-new-architercture)
+  * [Stage 3: Designing New Architecture](#stage-3--designing-new-architecture)
     + [Objective](#objective-2)
     + [Achieved](#achieved-2)
     + [Insights](#insights-2)
@@ -44,7 +44,7 @@ This page contains a summary of the changes brought through the Google Summer of
 
 # Project Description
 
-MapAction’s mission is to provide people dealing with humanitarian emergencies with supportive maps as quickly as possible. Currently most of such maps are produced manually by experts. The problem is this process might take hours, while each spent minute costs people’s lives. Thus, automatization of map producing is mandatory. That’s why MapChef was created. MapChef works with recipes to create maps. In the wild, however, data is not represented in MapChef’s desired format. It must be prepared. And since manual data acquisition and preprocessing is time-consuming, creating a pipeline for automatization of this work is highly desired. Recently, a series of data pipelines has been implemented.
+MapAction’s mission is to provide people dealing with humanitarian emergencies with supportive maps as quickly as possible. Currently, most of such maps are produced manually by experts. The problem is this process might take hours, while each spent minute costs people’s lives. Thus, automatization of map producing is mandatory. That’s why MapChef was created. MapChef works with recipes to create maps. In the wild, however, data is not represented in MapChef’s desired format. It must be prepared. And since manual data acquisition and preprocessing is time-consuming, creating a pipeline for automatization of this work is highly desired. Recently, a series of data pipelines has been implemented.
 
 At the moment, MapAction’s data pipeline framework can deal with two types of data: country boundaries from HDX and roads from OSM. This project aims to extend this pipeline to other types of data. Achieving this will increase the quality of the automatically generated maps. As a result, MapAction will be able to provide people responding to crises with significantly more vital information immediately after an emergency.
 
@@ -103,9 +103,9 @@ Refactoring helped to organize the code in a much more generalizable and expanda
 
 Pull request [#47](https://github.com/mapaction/pipeline_mvp/pull/47) accumulates all the changes of this stage.
 
-## Stage 3: Designing New Architercture
+## Stage 3: Designing New Architecture
 ### Objective
-Come up with a new logical, understandable and easilty expandable architecture of the pipeline.
+Come up with a new logical, understandable and easily expandable architecture of the pipeline.
 
 ### Achieved
 Created a proposal of new architecture.
@@ -183,6 +183,9 @@ While I fixed the most important problems that would slow down the whole project
 ## Polishing the pipeline
 
 Despite the fact that the pipeline works well, some dags still fail. That is related to country-specific problems. In some places, certain configs are missing, etc. Such things must be fixed before utilizing the pipeline in the emergency context.
+
+
+
 
 
 
