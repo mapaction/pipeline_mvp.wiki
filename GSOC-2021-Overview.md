@@ -3,9 +3,8 @@
 This page contains a summary of the changes brought through the Google Summer of Code 2021 program. Here the focus is on the technical details. To get a holistic understanding of the project as a whole, it might be worth checking the blog posts I wrote about my GSOC project at MapAction.
 
 # Table of Contents
-
 - [Introduction](#introduction)
-- [Table of Content](#table-of-content)
+- [Table of Contents](#table-of-contents)
 - [Project Description](#project-description)
 - [Summary of the results](#summary-of-the-results)
 - [Detailed track of work](#detailed-track-of-work)
@@ -13,32 +12,33 @@ This page contains a summary of the changes brought through the Google Summer of
     + [Objective](#objective)
     + [Achieved](#achieved)
     + [Insights](#insights)
-    + [Code availability:](#code-availability-)
+    + [Code availability](#code-availability)
   * [Stage 2: Local Refactoring](#stage-2--local-refactoring)
     + [Objective](#objective-1)
     + [Achieved](#achieved-1)
     + [Insights](#insights-1)
-    + [Code availability:](#code-availability--1)
+    + [Code availability](#code-availability-1)
   * [Stage 3: Designing New Architercture](#stage-3--designing-new-architercture)
     + [Objective](#objective-2)
     + [Achieved](#achieved-2)
     + [Insights](#insights-2)
-    + [Proposed architecture availability:](#proposed-architecture-availability-)
+    + [Proposed architecture availability](#proposed-architecture-availability)
   * [Stage 4: Implementing New Architecture](#stage-4--implementing-new-architecture)
     + [Objective](#objective-3)
     + [Achieved](#achieved-3)
     + [Insights](#insights-3)
-    + [Code availability:](#code-availability--2)
+    + [Code availability](#code-availability-2)
   * [Stage 5: Adding unit tests](#stage-5--adding-unit-tests)
     + [Objective:](#objective-)
-    + [Achieved:](#achieved-)
+    + [Achieved](#achieved-4)
     + [Insights](#insights-4)
-    + [Code availability:](#code-availability--3)
+    + [Code availability](#code-availability-3)
 - [Future improvements and challenges](#future-improvements-and-challenges)
   * [Adding new countries and new datasets.](#adding-new-countries-and-new-datasets)
   * [Optimizing GCP services](#optimizing-gcp-services)
   * [Refactoring, refactoring, refactoring.](#refactoring--refactoring--refactoring)
   * [Polishing the pipeline](#polishing-the-pipeline)
+
 
 
 
@@ -59,6 +59,7 @@ I added nine valuable datasets to the pipeline that will allow MapAction volunte
 Start coding by adding 5 new osm datasets. 
 
 ### Achieved
+
 Added new osm datasets: 
 * rivers
 * lakes 
@@ -70,7 +71,7 @@ Added new osm datasets:
 
 This stage revealed that the pipeline code was not optimal. The overall structure was relatively messy, and there were many local faults that could be improved. Thus, the need of refactoring became obvious. 
 
-### Code availability:
+### Code availability
 
 Pull request [#42](https://github.com/mapaction/pipeline_mvp/pull/42) accumulates all the changes of this stage. They were, however, totally incorporated in [#47](https://github.com/mapaction/pipeline_mvp/pull/47). 
 
@@ -97,7 +98,7 @@ Also, at this stage, a few new datasets were added:
 
 Refactoring helped formidably to organize the code in a much more generalizable and expandable way. The total amount of code was reduced by 27%. Now adding new osm dataset requires filling configs instead of filling configs AND writing 150 strings of unnecessary code. This step also revealed the need of changing the overall structure of the pipeline. 
 
-### Code availability:
+### Code availability
 
 Pull request [#47](https://github.com/mapaction/pipeline_mvp/pull/47) accumulates all the changes of this stage. 
 
@@ -111,7 +112,7 @@ Created a proposal of new architecture
 ### Insights
 I realized that changing the overall architecture is more than possible, and besides, it shall make the lives of future pipeline developers much easier. 
 
-### Proposed architecture availability:
+### Proposed architecture availability
 
 Pull request [#43](https://github.com/mapaction/pipeline_mvp/pull/43) accumulates all the changes of this stage. To download the diagram of the new architecture, proceed to [/master/docs/pipeline_architecture_v0_3.jpg](https://raw.githubusercontent.com/mapaction/pipeline_mvp/master/docs/pipeline_architecture_v0_3.jpg).
 
@@ -135,7 +136,7 @@ Completely reorganize the whole pipeline to satisfy the requirements defined on 
 
 Now the pipeline is organized in a very logical and optimal way. Therefore, it is now easier for new contributors to understand the pipeline intrinsic details and to expand the existing code. 
 
-### Code availability:
+### Code availability
 
 Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
 
@@ -144,7 +145,7 @@ Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulate
 
 Add unit tests to cover the most fundamental pipeline modules. 
 
-### Achieved:
+### Achieved
 
 Tests details:
 * Implemented 9 tests for request API. No problems found. 
@@ -156,7 +157,7 @@ Tests details:
 
 Testing showed that some of our backbone methods do not work in the way they shall. That jeopardizes the performance of the whole pipeline. Since we know about these faults now, it shall be easy to fix them. 
 
-### Code availability:
+### Code availability
 
 Pull request [#51](https://github.com/mapaction/pipeline_mvp/pull/51) accumulates all the changes of this stage. 
 
