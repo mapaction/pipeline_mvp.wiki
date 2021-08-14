@@ -1,6 +1,6 @@
 # Introduction
 
-This page contains a summary of the changes brought through the Google Summer of Code 2021 program. Here the focus is on the technical details. To get a holistic understanding of the project as a whole, it might be worth checking the blog posts I wrote about my GSOC project at MapAction.
+This page contains a summary of the changes brought through the Google Summer of Code 2021 program. Here the focus is on the technical details. To get a holistic understanding of the project as a whole, it might be worth checking the [blog posts](https://mapaction.org/using-data-engineering-to-save-lives/) I wrote about my GSOC project at MapAction.
 
 # Table of Contents
 - [Introduction](#introduction)
